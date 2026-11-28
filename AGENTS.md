@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep public content in top-level routes and editing under the authenticated layout; share a typed portfolio model to separate content from presentation.
+- Use public server functions with an anonymous RLS-scoped client and owner server functions with verified bearer middleware plus database role checks; UI guards alone do not protect content.
+- Keep image storage private and authorize public reads only for paths referenced by published content; issue short-lived image URLs and optimize uploads in the browser.
+- Provision the single owner role only from the verified setup email through a database trigger; no public registration or client-side role assignment is allowed.

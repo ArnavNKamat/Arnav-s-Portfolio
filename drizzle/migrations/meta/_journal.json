@@ -8,6 +8,13 @@
       "when": 1795880561994,
       "tag": "0000_portfolio_owner_cms",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795882780917,
+      "tag": "0001_published_images_for_authenticated_visitors",
+      "breakpoints": true
     }
   ]
 }

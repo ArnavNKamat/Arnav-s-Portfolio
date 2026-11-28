@@ -1,0 +1,1 @@
+alter policy "Owner reads all images" on storage.objects using(bucket_id='portfolio-images' and ((select public.has_role((select auth.uid()),'admin')) or exists(select 1 from public.projects p where p.published and (p.thumbnail=name or name=any(p.gallery))) or exists(select 1 from public.portfolio_settings s where s.profile_image=name)));

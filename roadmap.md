@@ -1,7 +1,8 @@
 # Portfolio delivery
-- [ ] Public portfolio, project presentation and mobile layouts
-- [ ] Database content, private drafts and image storage
-- [ ] Owner-only login and dashboard editing
-- [ ] Verify public and owner workflows, permissions, tests
-- [ ] Owner account authorization (waiting for owner email)
-- [ ] Use login-only identity without a profiles table; authorize supplied owner email
+- [x] Public portfolio, PokeCode presentation and mobile pages
+- [x] Database content, private drafts and image storage
+- [x] Owner-only login and full dashboard editing
+- [x] Verify saved edits, uploads, publication, filtering, skills and sign-out with a temporary owner account
+- [x] Verify publication rules and route tests
+- [x] Authorize the supplied verified email; keep login separate from portfolio data
+- [ ] Create owner login in Lovable → More → Users → Add user (requires owner action)
