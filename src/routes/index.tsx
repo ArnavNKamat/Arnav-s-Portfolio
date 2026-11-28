@@ -1,23 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { HomePage } from '@/components/portfolio/public';
+import { portfolioQuery } from '@/lib/portfolio/queries';
+import { portfolioHead } from '@/lib/portfolio/model';
+export const Route=createFileRoute('/')({loader:({context})=>context.queryClient.ensureQueryData(portfolioQuery),head:({loaderData})=>portfolioHead(loaderData?.settings.site_title??'Arnav Kamat — Developer Portfolio',loaderData?.settings.site_description??'Projects and experiments by Arnav Kamat, a Computer Engineering student and developer.'),component:HomePage});
